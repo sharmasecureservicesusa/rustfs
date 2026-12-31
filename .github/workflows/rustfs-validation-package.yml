@@ -5,29 +5,7 @@
 
 name: RustFS Validation Package
 
-on:
-  workflow_call:
-    inputs:
-      source_sha:
-        description: Exact RustFS commit SHA to build
-        required: true
-        type: string
-    secrets:
-      R2_ACCESS_KEY_ID:
-        required: true
-      R2_SECRET_ACCESS_KEY:
-        required: true
-      R2_ENDPOINT:
-        required: true
-      R2_BUCKET:
-        required: true
-  workflow_dispatch:
-    inputs:
-      source_sha:
-        description: Exact RustFS commit SHA to build
-        required: true
-        type: string
-
+on: workflow_dispatch
 permissions:
   contents: read
 
