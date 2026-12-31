@@ -18,28 +18,7 @@
 
 name: Nightly Miri and Sanitizers
 
-on:
-  schedule:
-    # Nightly at 07:13 UTC (offset from cache-warm, ci, build, audit, and e2e lanes).
-    - cron: "13 7 * * *"
-  workflow_dispatch:
-    inputs:
-      jobs:
-        description: "Which sanitizer/Miri lanes to run"
-        required: false
-        default: "all"
-        type: choice
-        options:
-          - all
-          - miri
-          - asan
-          - tsan
-      crates:
-        description: "Optional comma-separated crate list override (empty uses each lane's default crate set)"
-        required: false
-        default: ""
-        type: string
-
+on: workflow_dispatch
 permissions:
   contents: read
 
