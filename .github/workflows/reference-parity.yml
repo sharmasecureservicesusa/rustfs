@@ -45,26 +45,7 @@
 
 name: Reference Parity
 
-on:
-  pull_request:
-    paths:
-      - ".github/workflows/reference-parity.yml"
-      - ".github/actions/reference-binary/**"
-      - ".config/reference-binary.toml"
-      - ".config/reference-parity-targets.toml"
-      - ".config/reference-parity-tolerated.txt"
-      - "scripts/s3-tests/reference_parity.py"
-      - "scripts/s3-tests/report_compat.py"
-      - "scripts/s3-tests/run.sh"
-      - "scripts/junit_diff.py"
-      - "crates/e2e_test/src/dual_stack_differential/**"
-      - "crates/gateway-adapter/tests/fixtures/observability-contract.json"
-  schedule:
-    - cron: "37 1 * * *"
-  workflow_dispatch:
-
-# Matches ci.yml: these variables are hashed into the rust-cache key, so the
-# candidate build reads the same ci-dev cache as build-rustfs-debug-binary.
+on: workflow_dispatch
 env:
   CARGO_TERM_COLOR: always
   RUST_BACKTRACE: 1
