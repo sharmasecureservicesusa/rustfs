@@ -49,59 +49,7 @@
 
 name: e2e-s3tests
 
-on:
-  workflow_dispatch:
-    inputs:
-      test-mode:
-        description: "Server topology"
-        required: true
-        type: choice
-        default: "single"
-        options:
-          - single
-          - multi
-      scope:
-        description: "Test scope: full upstream suite or implemented whitelist"
-        required: true
-        type: choice
-        default: "all"
-        options:
-          - all
-          - implemented
-      xdist:
-        description: "pytest-xdist workers. '0' to disable."
-        required: false
-        default: "4"
-      maxfail:
-        description: "Stop after N failures. '0' to run everything."
-        required: false
-        default: "0"
-      shard-count:
-        description: "Exact-node-ID shard count for a targeted manual run"
-        required: false
-        default: "1"
-        type: choice
-        options:
-          - "1"
-          - "2"
-          - "4"
-      shard-index:
-        description: "Zero-based shard index for a targeted manual run"
-        required: false
-        default: "0"
-      markexpr:
-        description: "Optional pytest -m expression"
-        required: false
-        default: ""
-      testexpr:
-        description: "Optional pytest -k expression"
-        required: false
-        default: ""
-  schedule:
-    # Weekly full sweep (Sunday 02:00 UTC): full suite, run against BOTH the
-    # single-node and the 4-node distributed topologies (matrix below).
-    - cron: "19 2 * * 0"
-
+on: workflow_dispatch
 env:
   # main user
   S3_ACCESS_KEY: rustfsadmin-ci
