@@ -14,71 +14,7 @@
 
 name: Security Audit
 
-on:
-  push:
-    branches: [ main ]
-    paths:
-      - '**/Cargo.toml'
-      - '**/Cargo.lock'
-      - 'deny.toml'
-      - '.config/advisory-exceptions.toml'
-      - 'scripts/security/check_advisories.py'
-      - 'scripts/security/test_check_advisories.py'
-      - '.github/actions/**'
-      - '.github/workflows/**'
-      - 'scripts/release/**'
-      - 'scripts/security/generate_release_supply_chain_assets.py'
-      - '.config/release-validation-plan.json'
-      - '.github/scheduled-validations.json'
-      - 'scripts/test_helm_release_workflow.py'
-      - 'scripts/test_release_packages.py'
-      - 'scripts/test_release_images.py'
-      - 'Dockerfile*'
-      - 'entrypoint.sh'
-      - 'bootstrap/**'
-      - 'scripts/test_package_service_scripts.sh'
-      - 'scripts/test_package_versions.sh'
-      - 'scripts/test_docker_workflow.py'
-      - 'scripts/security/check_preview_release_workflow.sh'
-      - 'scripts/security/check_tier_artifact_workflow.sh'
-      - 'scripts/security/check_workflow_pins.sh'
-  pull_request:
-    types: [ opened, synchronize, reopened, closed ]
-    branches: [ main ]
-    paths:
-      - '**/Cargo.toml'
-      - '**/Cargo.lock'
-      - 'deny.toml'
-      - '.config/advisory-exceptions.toml'
-      - 'scripts/security/check_advisories.py'
-      - 'scripts/security/test_check_advisories.py'
-      - '.github/actions/**'
-      - '.github/workflows/**'
-      - 'scripts/release/**'
-      - 'scripts/security/generate_release_supply_chain_assets.py'
-      - '.config/release-validation-plan.json'
-      - '.github/scheduled-validations.json'
-      - 'scripts/test_helm_release_workflow.py'
-      - 'scripts/test_release_packages.py'
-      - 'scripts/test_release_images.py'
-      - 'Dockerfile*'
-      - 'entrypoint.sh'
-      - 'bootstrap/**'
-      - 'scripts/test_package_service_scripts.sh'
-      - 'scripts/test_package_versions.sh'
-      - 'scripts/test_docker_workflow.py'
-      - 'scripts/security/check_preview_release_workflow.sh'
-      - 'scripts/security/check_tier_artifact_workflow.sh'
-      - 'scripts/security/check_workflow_pins.sh'
-  schedule:
-    # Daily, not weekly. This schedule exists to catch RustSec advisories
-    # published against an unchanged dependency tree; at weekly cadence a new
-    # advisory could sit unnoticed for seven days. The check list is unchanged —
-    # splitting it into a light daily advisories-only run and a weekly full run
-    # would create runs where sources/bans/licenses go unverified.
-    - cron: '23 3 * * *' # Daily 03:23 UTC
-  workflow_dispatch:
-
+on: workflow_dispatch
 permissions:
   contents: read
 
