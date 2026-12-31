@@ -1,12 +1,7 @@
 # Copyright 2026 RustFS Team
 # SPDX-License-Identifier: Apache-2.0
 name: Build candidate images
-on:
-  workflow_call:
-    inputs:
-      candidate_manifest:
-        type: string
-        required: true
+on: workflow_dispatch
 permissions:
   contents: read
   actions: read
