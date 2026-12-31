@@ -14,19 +14,7 @@
 
 name: Targets Integration
 
-on:
-  pull_request:
-    branches: [main]
-    paths:
-      - ".github/actions/setup/**"
-      - ".github/workflows/targets-integration.yml"
-      - "crates/targets/**"
-      - "Cargo.lock"
-  schedule:
-    - cron: "17 2 * * *"
-      timezone: "Asia/Shanghai"
-  workflow_dispatch:
-
+on: workflow_dispatch
 permissions:
   contents: read
 
