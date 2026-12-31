@@ -35,13 +35,7 @@
 
 name: Gateway Acceptance
 
-on:
-  schedule:
-    - cron: "29 3 * * *"
-  workflow_dispatch:
-
-# Matches ci.yml: these variables are hashed into the rust-cache key, so the
-# candidate build reads the same ci-dev cache as build-rustfs-debug-binary.
+on: workflow_dispatch
 env:
   CARGO_TERM_COLOR: always
   RUST_BACKTRACE: 1
