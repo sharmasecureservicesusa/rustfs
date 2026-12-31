@@ -46,32 +46,7 @@
 
 name: Cache Warm
 
-on:
-  schedule:
-    # Writes a key that no push created, such as one for a new stable
-    # toolchain or a key evicted under the 10 GB repo cache cap; runs once
-    # nightly right before ci.yml's 00:11 UTC run instead of 4x/day, while
-    # push below still re-warms immediately on lockfile/toolchain changes.
-    - cron: "41 22 * * *"
-  push:
-    branches: [ main ]
-    # A toolchain or lockfile change invalidates most of every key; those
-    # re-warm at once instead of waiting for the next slot.
-    paths:
-      - "Cargo.lock"
-      - "rust-toolchain.toml"
-      - ".github/actions/setup/**"
-      - ".github/workflows/cache-warm.yml"
-  workflow_dispatch:
-    inputs:
-      emit_timings:
-        description: >-
-          Also emit cargo --timings for the ci-dev build and upload it. Used to
-          decide whether sccache is worth adopting (rustfs/backlog#1601 gate).
-        required: false
-        default: false
-        type: boolean
-
+on: workflow_dispatch
 permissions:
   contents: read
 
