@@ -1,28 +1,6 @@
 name: RustFS Table Test
 
-on:
-  workflow_call:
-    inputs:
-      chain_manifest:
-        description: Verified candidate and chain attempt from the chain driver
-        type: string
-        required: true
-  workflow_dispatch:
-    inputs:
-      package_url:
-        description: 'Direct .deb URL (nightly/R2/dev). Overrides rustfs_version.'
-        required: false
-        type: string
-      rustfs_version:
-        description: 'RustFS release tag to test (leave empty to use the latest nightly deb)'
-        required: false
-        type: string
-      skip_smoke:
-        description: 'Skip the PyIceberg end-to-end case (TBL-101)'
-        required: false
-        type: boolean
-        default: false
-
+on: workflow_dispatch
 concurrency:
   group: rustfs-shared-functional-tests-v2
   cancel-in-progress: false
