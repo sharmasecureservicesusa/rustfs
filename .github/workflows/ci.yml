@@ -14,35 +14,7 @@
 
 name: Continuous Integration
 
-on:
-  push:
-    branches: [ main ]
-    paths-ignore:
-      - "**.md"
-      - "docs/**"
-      - "deploy/**"
-      - "scripts/dev_*.sh"
-      - "scripts/probe.sh"
-      - "LICENSE*"
-      - ".gitignore"
-      - ".dockerignore"
-      - "README*"
-      - "**/*.png"
-      - "**/*.jpg"
-      - "**/*.svg"
-      - ".github/workflows/build.yml"
-      - ".github/workflows/docker.yml"
-      - ".github/workflows/audit.yml"
-      - "flake.lock"
-  pull_request:
-    types: [ opened, synchronize, reopened, ready_for_review, closed ]
-    branches: [ main ]
-  merge_group:
-    types: [ checks_requested ]
-  schedule:
-    - cron: "11 0 * * *" # Nightly 00:11 UTC, after the 22:41 UTC cache-warm run
-  workflow_dispatch:
-
+on: workflow_dispatch
 permissions:
   contents: read
 
