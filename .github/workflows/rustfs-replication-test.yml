@@ -14,32 +14,7 @@
 
 name: RustFS Replication Test
 
-on:
-  workflow_call:
-    inputs:
-      chain_manifest:
-        description: Verified candidate and chain attempt from the chain driver
-        type: string
-        required: true
-  workflow_dispatch:
-    inputs:
-      rustfs_version:
-        description: 'RustFS release tag to test. Leave empty for nightly.'
-        required: false
-        default: ''
-      package_url:
-        description: 'Direct .deb URL (nightly/R2/dev). Overrides rustfs_version.'
-        required: false
-        type: string
-      suite:
-        description: 'Suite to run (all = bucket REP-* then site SITE-*)'
-        type: choice
-        options:
-          - all
-          - bucket
-          - site
-        default: all
-
+on: workflow_dispatch
 permissions:
   contents: read
 
