@@ -14,17 +14,7 @@
 
 name: Nightly GNU Build
 
-on:
-  schedule:
-    - cron: "7 0 * * *"
-      timezone: "Asia/Shanghai"
-  workflow_dispatch:
-    inputs:
-      branch:
-        description: 'Branch/ref to build and publish as the nightly (empty = scheduled source, see NIGHTLY_BUILD_REF)'
-        required: false
-        default: ''
-
+on: workflow_dispatch
 permissions:
   contents: read
 
