@@ -9,29 +9,7 @@
 
 name: Manual Linux packages
 
-on:
-  workflow_dispatch:
-    inputs:
-      architecture:
-        description: "Linux targets: x86 (x86_64 musl+gnu), arm (aarch64 musl+gnu), or all"
-        required: true
-        type: choice
-        options:
-          - x86
-          - arm
-          - all
-        default: all
-      ref:
-        description: "Git tag to package. Leave empty to package the tip of origin/main. A branch name or full commit SHA is also accepted."
-        required: false
-        type: string
-        default: ""
-      version:
-        description: "Package version: MAJOR.MINOR.PATCH, or MAJOR.MINOR.PATCH-(alpha|beta|rc).N. No leading v. Required for origin/main. For a tag, leave empty to derive it from the tag; an explicit value is used as entered."
-        required: false
-        type: string
-        default: ""
-
+on: workflow_dispatch
 permissions:
   contents: read
 
