@@ -1,17 +1,7 @@
 # Copyright 2026 RustFS Team
 # SPDX-License-Identifier: Apache-2.0
 name: Publish accepted release
-on:
-  workflow_dispatch:
-    inputs:
-      complete_run_id:
-        description: Successful completed candidate run ID
-        type: string
-        required: true
-      manifest_sha256:
-        description: Exact approved final manifest SHA-256 (authorizes publication)
-        type: string
-        required: true
+on: workflow_dispatch
 permissions:
   contents: read
   actions: read
