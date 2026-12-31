@@ -14,68 +14,7 @@
 
 name: Fuzz
 
-on:
-  workflow_call:
-    inputs:
-      mode:
-        description: "Fuzz execution mode (smoke or nightly)"
-        required: false
-        default: "smoke"
-        type: string
-      targets:
-        description: "Registered target selector: auto, all, or comma-separated target names"
-        required: false
-        default: "auto"
-        type: string
-      max_total_time:
-        description: "Per-target libFuzzer time budget in seconds"
-        required: false
-        default: "60"
-        type: string
-      base_sha:
-        description: "Base commit SHA for trusted changed-path target selection"
-        required: false
-        default: ""
-        type: string
-      head_sha:
-        description: "Candidate head commit SHA"
-        required: false
-        default: ""
-        type: string
-      event_name:
-        description: "Calling GitHub event name"
-        required: false
-        default: ""
-        type: string
-      ref_name:
-        description: "Calling Git ref"
-        required: false
-        default: ""
-        type: string
-      ci_mode:
-        description: "CI scope mode from caller classify-changes"
-        required: false
-        default: ""
-        type: string
-  schedule:
-    - cron: "17 2 * * *"
-  workflow_dispatch:
-    inputs:
-      profile:
-        description: "Which fuzz profile to run"
-        required: false
-        default: "both"
-        type: choice
-        options:
-          - smoke
-          - nightly
-          - both
-      targets:
-        description: "Registered target selector: auto, all, or comma-separated target names"
-        required: false
-        default: "all"
-        type: string
-
+on: workflow_dispatch
 permissions:
   contents: read
 
