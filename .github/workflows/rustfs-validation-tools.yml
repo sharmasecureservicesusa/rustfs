@@ -1,56 +1,7 @@
 # Build source-bound helpers separately so live validation needs only artifacts.
 name: RustFS Validation Tools
 
-on:
-  workflow_call:
-    inputs:
-      candidate_sha:
-        type: string
-        required: true
-      auto_testing_sha:
-        type: string
-        required: true
-      build_native_heal:
-        type: boolean
-        required: false
-        default: false
-      build_shared_heal:
-        type: boolean
-        required: false
-        default: false
-      build_manager_native:
-        type: boolean
-        required: false
-        default: false
-    secrets:
-      PF_TESTING_GH_TOKEN:
-        required: true
-  workflow_dispatch:
-    inputs:
-      candidate_sha:
-        description: Exact RustFS source SHA from the validation candidate manifest
-        type: string
-        required: true
-      auto_testing_sha:
-        description: Exact auto-testing SHA containing the Heal metadata inspector
-        type: string
-        required: true
-      build_native_heal:
-        description: Also compile and run separate exact-source native Heal regressions
-        type: boolean
-        required: false
-        default: false
-      build_shared_heal:
-        description: Build the controlled C10 shared-reference fixture encoder
-        type: boolean
-        required: false
-        default: false
-      build_manager_native:
-        description: Build and run exact candidate checkpoint/MRF/incarnation regressions
-        type: boolean
-        required: false
-        default: false
-
+on: workflow_dispatch
 permissions:
   contents: read
 
