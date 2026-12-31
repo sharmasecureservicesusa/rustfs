@@ -19,37 +19,7 @@
 
 name: RustFS Fault-Tolerance Matrix
 
-on:
-  workflow_dispatch:
-    inputs:
-      package_url:
-        description: 'Direct .deb URL. Required unless the nightly default is wanted.'
-        required: false
-        type: string
-      auto_testing_ref:
-        description: 'auto-testing branch, tag, or SHA (defaults to main)'
-        required: false
-        default: main
-        type: string
-      matrix_topo:
-        description: 'Topology filter like 4x2; empty sweeps all nine topologies'
-        required: false
-        default: ''
-        type: string
-      matrix_ec:
-        description: 'EC/parity filter; empty sweeps every EC level'
-        required: false
-        default: ''
-        type: string
-      cleanup_before:
-        description: 'Reset the nodes before the test (DESTROYS existing data/config)'
-        type: boolean
-        default: true
-      cleanup_after:
-        description: 'Reset the nodes after the test (DESTROYS test data/config)'
-        type: boolean
-        default: true
-
+on: workflow_dispatch
 permissions:
   contents: read
 
