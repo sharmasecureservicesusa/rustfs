@@ -19,33 +19,7 @@
 
 name: Build and Release
 
-on:
-  workflow_call:
-    inputs:
-      candidate_manifest:
-        description: Frozen candidate inputs; candidates never publish from this workflow
-        required: true
-        type: string
-      platforms:
-        description: linux, desktop, all, or an explicit platform list
-        required: true
-        type: string
-  schedule:
-    - cron: "13 1 * * *" # Daily Linux, 01:13 UTC
-    - cron: "17 16 * * 0" # Weekly macOS and Windows, Sunday 16:17 UTC
-  workflow_dispatch:
-    inputs:
-      publish:
-        description: "Publish the development download channel (never a release)"
-        required: false
-        default: false
-        type: boolean
-      platforms:
-        description: "Comma-separated targets or 'all' (e.g. linux-x86_64-musl,macos-aarch64)"
-        required: false
-        default: "all"
-        type: string
-
+on: workflow_dispatch
 permissions:
   contents: read
   actions: read
