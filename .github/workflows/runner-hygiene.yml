@@ -28,11 +28,7 @@
 
 name: Runner Hygiene
 
-on:
-  schedule:
-    - cron: "37 6 1 * *" # Monthly, 1st at 06:37 UTC
-  workflow_dispatch:
-
+on: workflow_dispatch
 permissions:
   contents: read
 
