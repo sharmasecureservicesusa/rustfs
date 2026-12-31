@@ -1,38 +1,6 @@
 name: CI Runner Pilot
 
-on:
-  workflow_dispatch:
-    inputs:
-      pool:
-        description: "Existing runner pool; no infrastructure is created"
-        required: true
-        type: choice
-        options: [hosted, arc]
-        default: hosted
-      workload:
-        description: "Probe only, or perform cold/warm fixed-source builds"
-        required: true
-        type: choice
-        options: [probe, server, workspace-tests]
-        default: probe
-      source_sha:
-        description: "Exact 40-character merged main SHA; required for builds"
-        type: string
-      toolchain:
-        description: "Exact Rust version such as 1.100.1; required for builds"
-        type: string
-      scratch_root:
-        description: "Existing absolute scratch directory; empty uses runner.temp"
-        type: string
-      build_jobs:
-        description: "Fixed Cargo concurrency for both comparisons (1-16)"
-        type: string
-        default: "2"
-      local_ssd:
-        description: "Require operator /etc/rustfs-runner/storage.json attestation"
-        type: boolean
-        default: false
-
+on: workflow_dispatch
 permissions:
   contents: read
 
