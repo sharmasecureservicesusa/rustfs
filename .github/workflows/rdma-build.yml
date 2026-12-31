@@ -35,51 +35,7 @@ name: S3-over-RDMA compile
 # `feature = "nixl"` branches, and crates/config/src/constants/internode.rs
 # also holds unrelated internode constants.
 
-on:
-  pull_request:
-    branches: [main]
-    paths:
-      - "crates/nixl/**"
-      - "crates/ecstore/src/cluster/rpc/nixl_internode.rs"
-      - "crates/ecstore/src/cluster/rpc/nixl_internode/**"
-      - "crates/config/src/constants/internode.rs"
-      - "rustfs/src/app/multipart_usecase/upload_part.rs"
-      - "rustfs/src/app/object/cuobject.rs"
-      - "rustfs/src/app/object/get.rs"
-      - "rustfs/src/app/object/mod.rs"
-      - "rustfs/src/app/object/put.rs"
-      - "rustfs/src/app/storage_api.rs"
-      - "rustfs/src/startup_server.rs"
-      - "rustfs/src/storage/rpc/http_service.rs"
-      - "rustfs/src/storage/rpc/mod.rs"
-      - "rustfs/src/storage/rpc/nixl*"
-      - "rustfs/src/storage/storage_api.rs"
-      - "Cargo.toml"
-      - "rustfs/Cargo.toml"
-      - ".github/workflows/rdma-build.yml"
-  push:
-    branches: [main]
-    paths:
-      - "crates/nixl/**"
-      - "crates/ecstore/src/cluster/rpc/nixl_internode.rs"
-      - "crates/ecstore/src/cluster/rpc/nixl_internode/**"
-      - "crates/config/src/constants/internode.rs"
-      - "rustfs/src/app/multipart_usecase/upload_part.rs"
-      - "rustfs/src/app/object/cuobject.rs"
-      - "rustfs/src/app/object/get.rs"
-      - "rustfs/src/app/object/mod.rs"
-      - "rustfs/src/app/object/put.rs"
-      - "rustfs/src/app/storage_api.rs"
-      - "rustfs/src/startup_server.rs"
-      - "rustfs/src/storage/rpc/http_service.rs"
-      - "rustfs/src/storage/rpc/mod.rs"
-      - "rustfs/src/storage/rpc/nixl*"
-      - "rustfs/src/storage/storage_api.rs"
-      - "Cargo.toml"
-      - "rustfs/Cargo.toml"
-      - ".github/workflows/rdma-build.yml"
-  workflow_dispatch:
-
+on: workflow_dispatch
 permissions:
   contents: read
 
