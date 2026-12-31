@@ -18,34 +18,7 @@
 # without delaying nightly publication or contending for shared VM runners.
 name: Nightly Jepsen Gate
 
-on:
-  workflow_run:
-    workflows: ["Nightly GNU Build"]
-    types: [completed]
-  workflow_dispatch:
-    inputs:
-      build_run_id:
-        description: 'Successful Nightly GNU Build run ID to resolve the immutable .deb candidate from'
-        required: false
-        default: ''
-      build_run_attempt:
-        description: 'Exact Nightly GNU Build attempt (default: 1)'
-        required: false
-        default: '1'
-      candidate_url:
-        description: 'Optional direct HTTPS URL of a Linux RustFS candidate binary or .deb (overrides build_run_id)'
-        required: false
-        default: ''
-      candidate_sha256:
-        description: 'Lowercase 64-char SHA-256 of candidate_url (required when candidate_url is set)'
-        required: false
-        default: ''
-      candidate_kind:
-        description: 'Artifact format when candidate_url is set'
-        type: choice
-        default: deb
-        options: [deb, binary]
-
+on: workflow_dispatch
 permissions:
   contents: read
   actions: read
