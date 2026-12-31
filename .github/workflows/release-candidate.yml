@@ -1,17 +1,7 @@
 # Copyright 2026 RustFS Team
 # SPDX-License-Identifier: Apache-2.0
 name: Release candidate (Linux)
-on:
-  workflow_dispatch:
-    inputs:
-      version:
-        description: Exact public product version (not the internal candidate ID)
-        type: string
-        required: true
-      source_sha:
-        description: Full reviewed source commit
-        type: string
-        required: true
+on: workflow_dispatch
 permissions:
   contents: read
   actions: read
