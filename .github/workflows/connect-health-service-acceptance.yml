@@ -3,34 +3,7 @@
 
 name: Connect bounded health service acceptance
 
-on:
-  workflow_dispatch:
-    inputs:
-      build_run_id:
-        description: Successful main-branch Build and Release run ID
-        required: true
-        type: string
-      artifact_id:
-        description: Linux x86_64 GNU artifact from that run
-        required: true
-        type: string
-      source_sha:
-        description: Exact RustFS source commit
-        required: true
-        type: string
-      artifact_digest:
-        description: GitHub artifact digest including sha256 prefix
-        required: true
-        type: string
-      binary_sha256:
-        description: Independently verified rustfs binary SHA-256
-        required: true
-        type: string
-      connect_sha:
-        description: Exact Connect health service acceptance harness commit
-        required: true
-        type: string
-
+on: workflow_dispatch
 permissions:
   actions: read
   contents: read
