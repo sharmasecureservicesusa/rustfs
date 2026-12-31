@@ -1,62 +1,6 @@
 name: RustFS Pool Expansion Test
 
-on:
-  workflow_call:
-    inputs:
-      chain_manifest:
-        description: Verified candidate and chain attempt from the chain driver
-        type: string
-        required: true
-      pool_timeout_minutes:
-        description: Wall-clock budget (minutes) for the pool run step
-        type: string
-        required: false
-        default: '240'
-  workflow_dispatch:
-    inputs:
-      rustfs_version:
-        description: 'RustFS release tag to test (leave empty to use the latest nightly deb)'
-        required: false
-      package_url:
-        description: 'Direct .deb URL (nightly/R2/dev). Overrides rustfs_version.'
-        required: false
-        type: string
-      pools:
-        description: 'Number of pools to expand to (2 = first rebalance only)'
-        type: choice
-        options:
-          - '2'
-          - '3'
-        default: '3'
-      storage_threshold:
-        description: 'Stop writing when storage usage reaches N%'
-        required: false
-        default: '50'
-      warp_duration:
-        description: 'warp write duration (e.g. 5m, 10m)'
-        required: false
-        default: '10m'
-      warp_concurrent:
-        description: 'Pool fill: concurrent warp operations'
-        required: false
-        default: '32'
-      run_decommission:
-        description: 'Run the pool decommission step (3-pool topology only)'
-        type: boolean
-        default: true
-      pool_timeout_minutes:
-        description: 'Wall-clock budget (minutes) for the whole pool run: fill + rebalance wait + decommission'
-        required: false
-        default: '240'
-      cleanup_before:
-        description: 'Reset the nodes before the test (DESTROYS existing data/config)'
-        type: boolean
-        default: true
-      cleanup_after:
-        description: 'Reset the nodes after the test (DESTROYS test data/config)'
-        type: boolean
-        default: true
-
+on: workflow_dispatch
 permissions:
   contents: read
 
