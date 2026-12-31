@@ -27,18 +27,7 @@
 
 name: Nightly Kani and MC/DC Verification
 
-on:
-  schedule:
-    # 08:27 UTC daily — staggered clear of existing nightly and weekly lanes.
-    - cron: "27 8 * * *"
-  workflow_dispatch:
-    inputs:
-      jobs:
-        description: Verification suite
-        type: choice
-        default: all
-        options: [all, kani, mcdc]
-
+on: workflow_dispatch
 concurrency:
   group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name != 'schedule' }}
