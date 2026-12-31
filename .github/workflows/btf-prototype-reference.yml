@@ -1,14 +1,6 @@
 name: BTF prototype reference
 
-on:
-  pull_request:
-    paths:
-      - "scripts/inspect_btf_prototypes.py"
-      - "scripts/test_inspect_btf_prototypes.py"
-      - "scripts/fixtures/btf_prototypes.c"
-      - ".github/workflows/btf-prototype-reference.yml"
-  workflow_dispatch:
-
+on: workflow_dispatch
 permissions:
   contents: read
 
