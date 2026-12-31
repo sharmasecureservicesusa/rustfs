@@ -1,8 +1,5 @@
 name: Functional chain health
-on:
-  schedule:
-    - cron: '23 * * * *'
-  workflow_dispatch:
+on: workflow_dispatch
 permissions:
   contents: read
   actions: read
