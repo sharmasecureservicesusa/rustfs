@@ -14,12 +14,7 @@
 
 name: Scheduled Validation Watchdog
 
-on:
-  workflow_run:
-    # The registry filters this broad subscription; names are not duplicated here.
-    workflows: ["*"]
-    types: [completed]
-
+on: workflow_dispatch
 permissions:
   contents: read
 
