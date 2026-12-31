@@ -20,12 +20,7 @@
 # workflow still matches the current CI layout. See rustfs/backlog#1603.
 #
 name: "issue-translator"
-on:
-  issue_comment:
-    types: [ created ]
-  issues:
-    types: [ opened ]
-
+on: workflow_dispatch
 permissions:
   contents: read
   issues: write
