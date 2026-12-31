@@ -17,12 +17,7 @@
 
 name: hotpath-cloud recurring benchmark
 
-on:
-  schedule:
-    # 04:37 UTC daily — staggered clear of existing nightly lanes.
-    - cron: "37 4 * * *"
-  workflow_dispatch:
-
+on: workflow_dispatch
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
