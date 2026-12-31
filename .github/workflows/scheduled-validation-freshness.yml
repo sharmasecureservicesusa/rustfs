@@ -14,11 +14,7 @@
 
 name: Scheduled Validation Freshness
 
-on:
-  schedule:
-    - cron: "47 23 * * *"
-  workflow_dispatch:
-
+on: workflow_dispatch
 permissions:
   contents: read
 
