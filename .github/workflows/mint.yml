@@ -54,31 +54,7 @@
 
 name: mint
 
-on:
-  workflow_dispatch:
-    inputs:
-      suites:
-        description: "Space-separated mint suites to run (empty = all, e.g. 'awscli mc minio-go')"
-        required: false
-        default: ""
-      mode:
-        description: "Mint mode: core (quick) or full"
-        required: true
-        type: choice
-        default: "core"
-        options:
-          - core
-          - full
-      mint-image:
-        description: "Mint image reference (empty = pinned default)"
-        required: false
-        default: ""
-  schedule:
-    # Nightly at 06:41 UTC, clear of the overnight validation lanes
-    # (reference-parity 01:37, e2e-s3tests Sun 02:19, gateway-acceptance 03:29,
-    # e2e-nightly 04:29, e2e-distributed 05:53).
-    - cron: "41 6 * * *"
-
+on: workflow_dispatch
 env:
   # Matches ci.yml, cache-warm.yml, and reference-parity.yml: these variables
   # are hashed into the rust-cache key, so build-candidate reads the warmed
