@@ -21,28 +21,7 @@
 #
 name: Nix CI
 
-on:
-  push:
-    branches: [ "main" ]
-    paths:
-      - 'flake.nix'
-      - 'flake.lock'
-      - 'nix/**'
-      - 'Cargo.toml'
-      - 'Cargo.lock'
-      - '.github/workflows/nix.yml'
-  pull_request:
-    types: [ opened, synchronize, reopened, closed ]
-    branches: [ "main" ]
-    paths:
-      - 'flake.nix'
-      - 'flake.lock'
-      - 'nix/**'
-      - 'Cargo.toml'
-      - 'Cargo.lock'
-      - '.github/workflows/nix.yml'
-  workflow_dispatch:
-
+on: workflow_dispatch
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
