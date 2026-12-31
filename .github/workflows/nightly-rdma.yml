@@ -24,21 +24,7 @@ name: Nightly RDMA Build
 # NIXL links the runner's native libraries, so this job uses cargo build
 # rather than cargo zigbuild and the glibc 2.31 cross baseline.
 
-on:
-  schedule:
-    - cron: "0 0 * * *"
-      timezone: "Asia/Shanghai"
-  workflow_dispatch:
-    inputs:
-      branch:
-        description: 'Branch/ref to build and publish as the RDMA nightly (empty = scheduled source, see NIGHTLY_BUILD_REF)'
-        required: false
-        default: ''
-      verify_only:
-        description: 'Build and check the DEB without publishing to R2 or the nightly release'
-        type: boolean
-        default: false
-
+on: workflow_dispatch
 permissions:
   contents: read
 
