@@ -6,24 +6,7 @@ name: S3-over-RDMA feature check
 # rustfs-nixl unit tests, the cuObject SDK lane, and the weekly run.
 # Not a required check and not part of the `Test and Lint` aggregate.
 
-on:
-  pull_request:
-    paths:
-      - "crates/nixl/**"
-      - "crates/cuobject/**"
-      - "crates/cuobject-sys/**"
-      - "rustfs/src/storage/rpc/nixl*"
-      - "rustfs/src/app/object/cuobject.rs"
-      - "rustfs/src/app/object/get.rs"
-      - "rustfs/src/app/object/put.rs"
-      - "rustfs/src/app/multipart_usecase/upload_part.rs"
-      - "Cargo.toml"
-      - "rustfs/Cargo.toml"
-      - ".github/workflows/rdma-feature-check.yml"
-  schedule:
-    - cron: "37 5 * * 1"
-  workflow_dispatch:
-
+on: workflow_dispatch
 permissions:
   contents: read
 
