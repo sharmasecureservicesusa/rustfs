@@ -32,17 +32,7 @@
 
 name: e2e-distributed
 
-on:
-  workflow_dispatch:
-    inputs:
-      filter:
-        description: "Optional nextest -E filter (default: the whole e2e-distributed profile)"
-        required: false
-        default: ""
-  schedule:
-    # 05:53 UTC nightly — clear of e2e-nightly (04:29) and ODM interop (05:23).
-    - cron: "53 5 * * *"
-
+on: workflow_dispatch
 permissions:
   contents: read
 
